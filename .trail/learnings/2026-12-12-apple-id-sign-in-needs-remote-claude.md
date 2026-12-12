@@ -3,7 +3,7 @@ title: Apple ID sign-in needs remote anisette with the Mac OS X client profile
 author: Claude
 date: 2026-12-12
 branch: claude/busy-shannon-urguf5
-cost: { minutes: 1, tokens: 1551 }
+cost: { minutes: 2, tokens: 10164 }
 id: l-d1200677
 scope: repo
 status: active
@@ -13,6 +13,7 @@ touches:
   - SideStore/Core/Anisette/AnisetteConfigManager.swift
   - SideStore/Core/Anisette/AnisetteProvider.swift
   - AltStore/Core/Extensions/UserDefaults+AltStore.swift
+  - ".github/workflows/tvos-iphone.yml"
 ---
 
 Since 2026-11-20 Apple's GSA edge answers 503 when the client info says "macOS;", and on-device anisette provisioning then fails with "Apple PTM/TK endpoint returned HTTP 401" or -45063 (pending ADI session). Upstream SideStore, SideSign and AnisetteKit have no code fix; users fix it in settings.
@@ -25,6 +26,10 @@ In the code:
 - registerDefaults: useOnDeviceAnisette false, disableAnisetteRotation true.
 - AnisetteConfigManager.applySignInDefaultsIfNeeded() (key AnisetteSignInDefaults.v1), called from AppDelegate; clears adi.pb only when no Apple ID is signed in.
 - AnisetteProvider.fetchRemote prepends menuAnisetteURL when the synced server list lacks it, because with rotation off an unknown URL would fall back to index 0.
+- The IPA release is created inside the build workflow, because a Claude cloud session cannot download Actions artifacts (the artifact blob host is blocked) and so cannot upload the IPA itself.
+
+- Dispatch the workflow with inputs release=true (and skip_protocol_tests=true when the code was already tested): gh api -X POST repos/dviree/SideStore-tvOSipa/actions/workflows/tvos-iphone.yml/dispatches -f ref=<branch> -F 'inputs[release]=true'
+- Tag is v<MARKETING_VERSION>-<CURRENT_PROJECT_VERSION> from Build.xcconfig.
 
 ## Tried and ruled out
 - Only swapping "macOS;" for "Mac OS X;" (commit d442b23, reverted in 5ee5fb3): leaves on-device anisette on and the old adi.pb, so sign-in still fails.
@@ -35,3 +40,5 @@ In the code:
 - "Reset to Defaults" in the UI now returns these values, not upstream's.
 - SMS 2FA is broken upstream; use trusted-device codes.
 - Not yet confirmed on a device (build 0716).
+- gh release create fails if the tag already exists: bump CURRENT_PROJECT_VERSION before releasing again.
+- Runs for the same ref queue one at a time (concurrency group), so a new dispatch waits for the previous build.
