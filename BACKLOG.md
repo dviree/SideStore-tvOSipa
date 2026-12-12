@@ -3,7 +3,7 @@
 ## > RESUME HERE
 - Nothing open. Release v0.7.1-0716 is published and the user confirmed Apple ID
   sign-in works with it (2026-12-12).
-- Branch `claude/busy-shannon-urguf5` is not merged to `tvos` yet (user decides).
+- `claude/busy-shannon-urguf5` was fast-forwarded into `tvos` (7d62079).
 
 ## Done
 - 0.7.1 (0716): automatic sign-in anisette defaults – confirmed working on device.
