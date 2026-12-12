@@ -39,6 +39,6 @@ In the code:
 - Android-ADI anisette servers fail with -29003; keep a Mac-based server (new.ani.sidestore.io or mac-ani.jkcoxson.com).
 - "Reset to Defaults" in the UI now returns these values, not upstream's.
 - SMS 2FA is broken upstream; use trusted-device codes.
-- Not yet confirmed on a device (build 0716).
+- Confirmed working on a device with build 0716 (2026-12-12).
 - gh release create fails if the tag already exists: bump CURRENT_PROJECT_VERSION before releasing again.
 - Runs for the same ref queue one at a time (concurrency group), so a new dispatch waits for the previous build.

@@ -1,10 +1,14 @@
 # BACKLOG
 
 ## > RESUME HERE
-- Build 0.7.1 (0716) with automatic sign-in defaults: run 49001065069 on branch
-  `claude/busy-shannon-urguf5`. Next: user installs it and tests Apple ID sign-in.
-  If it fails, get the exact error code and check the "Known errors" list below.
+- Nothing open. Release v0.7.1-0716 is published and the user confirmed Apple ID
+  sign-in works with it (2026-12-12).
 - Branch `claude/busy-shannon-urguf5` is not merged to `tvos` yet (user decides).
+
+## Done
+- 0.7.1 (0716): automatic sign-in anisette defaults – confirmed working on device.
+- CI can publish the IPA as a GitHub release (`inputs[release]=true`).
+- Trail-code set up for the repo (team mode).
 
 ## Known bugs / open questions
 - Launch sometimes hangs on "Starting…" (DatabaseManager.start never returns, no

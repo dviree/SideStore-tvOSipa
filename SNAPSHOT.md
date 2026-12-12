@@ -29,7 +29,7 @@ and sideloads/refreshes tvOS apps on it with a personal Apple ID.
   `mahee96/AnisetteKit` (local anisette provisioning; source of "Apple PTM/TK" errors).
 - `scripts/ci/` – CI helpers (`prepare-tv-binaries.py`, `check-tv-libraries.swift`).
 
-## Sign-in / anisette (state as of 0716)
+## Sign-in / anisette (state as of 0716, confirmed working)
 Apple rejects `macOS;` in X-Mme-Client-Info since 2026-11-20. Fork defaults:
 On-Device Anisette OFF, server `https://new.ani.sidestore.io`, rotation OFF,
 client info `<MacBookPro13,3> <Mac OS X;26.6;25F84> <com.apple.AuthKit/1 (com.apple.akd/1.0)>`,
