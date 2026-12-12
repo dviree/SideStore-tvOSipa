@@ -22,12 +22,17 @@ enum AnisetteProvider {
 
     private static func fetchRemote(handler: AnisetteServerHandler? = nil) async throws -> ALTAnisetteData {
         let serverUrlStrings = await AnisetteServersManager.shared.getActiveServerURLs()
-        let servers = serverUrlStrings.compactMap { URL(string: $0) }
+        var servers = serverUrlStrings.compactMap { URL(string: $0) }
+        let lastServer = UserDefaults.standard.menuAnisetteURL
+        // Keep the selected server usable even when the synced list does not contain it.
+        if let selected = URL(string: lastServer), selected.scheme != nil,
+           !servers.contains(where: { $0.absoluteString == lastServer }) {
+            servers.insert(selected, at: 0)
+        }
         guard !servers.isEmpty else {
             throw AnisetteError.noServersConfigured
         }
 
-        let lastServer = UserDefaults.standard.menuAnisetteURL
         let startIndex = servers.firstIndex(where: { $0.absoluteString == lastServer }) ?? 0
 
         let provider = SideSign.AnisetteDataManager.shared

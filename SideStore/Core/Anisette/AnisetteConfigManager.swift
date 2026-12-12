@@ -264,6 +264,28 @@ public actor AnisetteConfigManager {
         return config
     }
     
+    /// One-time switch to the anisette setup that still signs in after Apple's GSA changes:
+    /// remote server, no rotation, no On-Device Anisette, "Mac OS X;" client headers and,
+    /// when nobody is signed in, a fresh adi.pb. Needs proper testing on upgraded installs.
+    public nonisolated func applySignInDefaultsIfNeeded() {
+        let ud = UserDefaults.standard
+        let migrationKey = "AnisetteSignInDefaults.v1"
+        guard !ud.bool(forKey: migrationKey) else { return }
+
+        ud.useOnDeviceAnisette = false
+        ud.disableAnisetteRotation = true
+        ud.menuAnisetteURL = AppConstants.Anisette.Servers.defaultServerURL
+        ud.customAnisetteClientInfo = AppConstants.Anisette.defaultClientInfo
+        ud.customAnisetteUserAgent = AppConstants.Anisette.defaultUserAgent
+
+        if Keychain.shared.appleIDEmailAddress == nil {
+            anisetteAdiBlob = nil
+        }
+
+        ud.set(true, forKey: migrationKey)
+        debugLog("[AnisetteConfigManager] Applied sign-in anisette defaults")
+    }
+
     public nonisolated func deleteConfigFile() {
         try? FileManager.default.removeItem(at: configFileURL)
     }
