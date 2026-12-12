@@ -78,6 +78,9 @@ release-notes.md
 !CERTIFICATE-OF-ORIGIN.md
 !AGENTS.md
 !CLAUDE.md
+!BACKLOG.md
+!SNAPSHOT.md
+!.trail/learnings/*.md
 !GEMINI.md
 *.log
 *.pdf
