@@ -78,6 +78,18 @@ public final class BackgroundServiceManager: @unchecked Sendable {
         }
     }
 
+    /// The always-on keepalive (looping silent audio or continuous location) kept the
+    /// controller awake around the clock and drained the battery. It is off by default
+    /// now; this switches it off once on upgraded installs. Scheduled background
+    /// refreshes do not depend on it. Needs proper testing with background refresh.
+    public static func disableAlwaysOnServiceIfNeeded() {
+        let migrationKey = "BackgroundServiceDisabledForBattery.v1"
+        let defaults = UserDefaults.standard
+        guard !defaults.bool(forKey: migrationKey) else { return }
+        defaults.isBackgroundServiceEnabled = false
+        defaults.set(true, forKey: migrationKey)
+    }
+
     @discardableResult
     public static func ensureBackgroundServicesStarted() -> Bool {
         guard UserDefaults.standard.isBackgroundServiceEnabled else {

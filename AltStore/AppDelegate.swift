@@ -126,6 +126,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         
         // Register default settings before doing anything else.
         UserDefaults.registerDefaults()
+        BackgroundServiceManager.disableAlwaysOnServiceIfNeeded()
         BackgroundServiceManager.ensureBackgroundServicesStarted()
 
         SideStoreLogging.setLogging(UserDefaults.standard.isSideStoreVerboseLoggingEnabled)

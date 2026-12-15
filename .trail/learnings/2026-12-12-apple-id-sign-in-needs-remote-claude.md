@@ -3,7 +3,7 @@ title: Apple ID sign-in needs remote anisette with the Mac OS X client profile
 author: Claude
 date: 2026-12-12
 branch: claude/busy-shannon-urguf5
-cost: { minutes: 2, tokens: 10164 }
+cost: { minutes: 16, tokens: 250534 }
 id: l-d1200677
 scope: repo
 status: active
@@ -14,6 +14,8 @@ touches:
   - SideStore/Core/Anisette/AnisetteProvider.swift
   - AltStore/Core/Extensions/UserDefaults+AltStore.swift
   - ".github/workflows/tvos-iphone.yml"
+  - BACKLOG.md
+  - SNAPSHOT.md
 ---
 
 Since 2026-11-20 Apple's GSA edge answers 503 when the client info says "macOS;", and on-device anisette provisioning then fails with "Apple PTM/TK endpoint returned HTTP 401" or -45063 (pending ADI session). Upstream SideStore, SideSign and AnisetteKit have no code fix; users fix it in settings.
@@ -30,6 +32,11 @@ In the code:
 
 - Dispatch the workflow with inputs release=true (and skip_protocol_tests=true when the code was already tested): gh api -X POST repos/dviree/SideStore-tvOSipa/actions/workflows/tvos-iphone.yml/dispatches -f ref=<branch> -F 'inputs[release]=true'
 - Tag is v<MARKETING_VERSION>-<CURRENT_PROJECT_VERSION> from Build.xcconfig.
+- Turn the always-on background service off by default and once on upgrade. It looped silent audio (or continuous GPS in location mode) from launch, so the controller never slept. Upstream SideStore keeps it on to hold its local VPN/minimuxer alive; this fork talks to the Apple TV over the network and does not need that.
+
+- registerDefaults: isBackgroundServiceEnabled false.
+- BackgroundServiceManager.disableAlwaysOnServiceIfNeeded() (key BackgroundServiceDisabledForBattery.v1), called in AppDelegate right after registerDefaults.
+- There is no settings toggle for it; setEnabled/switchTo have no callers.
 
 ## Tried and ruled out
 - Only swapping "macOS;" for "Mac OS X;" (commit d442b23, reverted in 5ee5fb3): leaves on-device anisette on and the old adi.pb, so sign-in still fails.
@@ -42,3 +49,5 @@ In the code:
 - Confirmed working on a device with build 0716 (2026-12-12).
 - gh release create fails if the tag already exists: bump CURRENT_PROJECT_VERSION before releasing again.
 - Runs for the same ref queue one at a time (concurrency group), so a new dispatch waits for the previous build.
+- Scheduled background refresh (BackgroundTaskManager, BGTask/fetch) is separate and still works; verify refresh still runs on a device.
+- Location mode used distanceFilter 4 m with pausesLocationUpdatesAutomatically false: never re-enable it as an always-on default.
