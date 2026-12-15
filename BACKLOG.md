@@ -1,11 +1,12 @@
 # BACKLOG
 
 ## > RESUME HERE
-- Nothing open. Release v0.7.1-0716 is published and the user confirmed Apple ID
-  sign-in works with it (2026-12-12).
-- `claude/busy-shannon-urguf5` was fast-forwarded into `tvos` (7d62079).
+- Release v0.7.1-0717 turns off the always-on background keepalive (battery drain).
+  Next: user confirms battery is better and that background refresh still runs.
+- 0717 is on `claude/busy-shannon-urguf5` only; `tvos` is at 7d62079 (0716).
 
 ## Done
+- 0.7.1 (0717): always-on background keepalive off by default and on upgrade.
 - 0.7.1 (0716): automatic sign-in anisette defaults – confirmed working on device.
 - CI can publish the IPA as a GitHub release (`inputs[release]=true`).
 - Trail-code set up for the repo (team mode).
