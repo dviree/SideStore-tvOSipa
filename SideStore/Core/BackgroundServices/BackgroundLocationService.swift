@@ -45,21 +45,12 @@ public final class BackgroundLocationService: BackgroundService, @unchecked Send
         }
     }
 
+    /// GPS keepalive is disabled in this fork: it never asks for location and never
+    /// starts location updates, so the controller cannot use GPS in the background.
     @discardableResult
     public func start() -> Bool {
-        BackgroundAudioService.shared.stop()
-
-        lock.lock()
-        defer { lock.unlock() }
-
-        runningState = true
-        let status = manager.authorizationStatus
-        if status == .notDetermined {
-            manager.requestAlwaysAuthorization()
-        } else if status == .authorizedAlways || status == .authorizedWhenInUse {
-            startLocationUpdates()
-        }
-        return true
+        stop()
+        return false
     }
 
     public func stop() {
@@ -71,11 +62,7 @@ public final class BackgroundLocationService: BackgroundService, @unchecked Send
     }
 
     public func prepare() async -> Bool {
-        let status = manager.authorizationStatus
-        if status == .notDetermined {
-            manager.requestAlwaysAuthorization()
-        }
-        return status != .denied && status != .restricted
+        false
     }
 
     private func startLocationUpdates() {

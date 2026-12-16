@@ -3,7 +3,7 @@ title: Apple ID sign-in needs remote anisette with the Mac OS X client profile
 author: Claude
 date: 2026-12-12
 branch: claude/busy-shannon-urguf5
-cost: { minutes: 16, tokens: 250534 }
+cost: { minutes: 17, tokens: 488009 }
 id: l-d1200677
 scope: repo
 status: active
@@ -37,6 +37,11 @@ In the code:
 - registerDefaults: isBackgroundServiceEnabled false.
 - BackgroundServiceManager.disableAlwaysOnServiceIfNeeded() (key BackgroundServiceDisabledForBattery.v1), called in AppDelegate right after registerDefaults.
 - There is no settings toggle for it; setEnabled/switchTo have no callers.
+- The owner asked to turn GPS off completely. The location keepalive can no longer start, the app never asks for location permission, and the location background mode is gone, so iOS cannot run it in the background.
+
+- BackgroundLocationService.start() only stops and returns false; prepare() returns false without requesting authorization.
+- BackgroundServiceManager.service(for: .location) returns the audio service.
+- Info.plist: removed "location" from UIBackgroundModes and the NSLocationWhenInUse/AlwaysAndWhenInUse usage descriptions.
 
 ## Tried and ruled out
 - Only swapping "macOS;" for "Mac OS X;" (commit d442b23, reverted in 5ee5fb3): leaves on-device anisette on and the old adi.pb, so sign-in still fails.
@@ -51,3 +56,5 @@ In the code:
 - Runs for the same ref queue one at a time (concurrency group), so a new dispatch waits for the previous build.
 - Scheduled background refresh (BackgroundTaskManager, BGTask/fetch) is separate and still works; verify refresh still runs on a device.
 - Location mode used distanceFilter 4 m with pausesLocationUpdatesAutomatically false: never re-enable it as an always-on default.
+- Do not bring back location as a keepalive; if a feature ever needs location, re-add the usage description with it.
+- Phones that already granted location keep that entry in iOS Settings until reinstall; the app just never uses it.

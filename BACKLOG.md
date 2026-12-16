@@ -1,11 +1,12 @@
 # BACKLOG
 
 ## > RESUME HERE
-- Release v0.7.1-0717 turns off the always-on background keepalive (battery drain).
-  Next: user confirms battery is better and that background refresh still runs.
-- 0717 is on `claude/busy-shannon-urguf5` only; `tvos` is at 7d62079 (0716).
+- Release v0.7.1-0718: GPS fully off (no location permission, no location
+  background mode) on top of 0717's keepalive fix. Next: user confirms battery.
+- 0717/0718 are on `claude/busy-shannon-urguf5` only; `tvos` is at 7d62079 (0716).
 
 ## Done
+- 0.7.1 (0718): GPS removed entirely (location keepalive disabled, Info.plist keys removed).
 - 0.7.1 (0717): always-on background keepalive off by default and on upgrade.
 - 0.7.1 (0716): automatic sign-in anisette defaults – confirmed working on device.
 - CI can publish the IPA as a GitHub release (`inputs[release]=true`).

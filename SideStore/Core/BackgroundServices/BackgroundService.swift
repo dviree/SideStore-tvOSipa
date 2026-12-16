@@ -53,7 +53,8 @@ public final class BackgroundServiceManager: @unchecked Sendable {
         case .audio:
             return BackgroundAudioService.shared
         case .location:
-            return BackgroundLocationService.shared
+            // Location keepalive is disabled (GPS battery drain); fall back to audio.
+            return BackgroundAudioService.shared
         }
     }
 
