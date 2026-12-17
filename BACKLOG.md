@@ -3,6 +3,8 @@
 ## > RESUME HERE
 - Release v0.7.1-0718: GPS fully off (no location permission, no location
   background mode) on top of 0717's keepalive fix. Next: user confirms battery.
+- 2026-12-16: 11 builds failed with "job not acquired by runner" (GitHub macOS
+  capacity, 0 steps). Just retry later; not a code issue. 0718 published 12-17.
 - 0717/0718 are on `claude/busy-shannon-urguf5` only; `tvos` is at 7d62079 (0716).
 
 ## Done
